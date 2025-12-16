@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D AIM LAB</title>
+
+</head>
+
+<body>
+    <div id="startScreen">
+        <h1>3D AIM LAB</h1>
+
+        <div class="settings-panel">
+            <h2 style="margin-top: 0; color: #0ff;">⚙️ 設定</h2>
+
+            <div class="setting-row">
+                <label for="sensitivity">マウス感度 (DPI):</label>
+                <input type="range" id="sensitivity" min="100" max="3200" step="100" value="800">
+                <span class="setting-value" id="sensitivityValue">800</span>
+            </div>
+
+
+
+            <div class="setting-row">
+                <label for="timeLimit">制限時間:</label>
+                <input type="range" id="timeLimit" min="30" max="300" step="30" value="60">
+                <span class="setting-value" id="timeLimitValue">60秒</span>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 20px; font-size: 16px; text-align: center;">
+            <p>🎯 ヘッドショット: <span style="color: #ff0;">+200点</span></p>
+            <p>💪 ボディショット: <span style="color: #0ff;">+100点</span></p>
+            <p>🦵 レッグショット: <span style="color: #0f0;">+50点</span></p>
+        </div>
+
+        <div style="margin-bottom: 30px; font-size: 14px; color: #aaa;">
+            <p>🖱️ マウスで視点移動</p>
+            <p>🔫 クリックで射撃</p>
+            <p>ESCキーでカーソル解除</p>
+        </div>
+
+        <button onclick="startGame()">スタート</button>
+    </div>
+
+    <div id="statsPanel" style="display: none;">
+        <h3>📊 統計</h3>
+        <div class="stat-row">
+            <span class="stat-label">総射撃数:</span>
+            <span class="stat-value" id="totalShots">0</span>
+        </div>
+        <div class="stat-row">
+            <span class="stat-label">命中数:</span>
+            <span class="stat-value" id="totalHits">0</span>
+        </div>
+        <div class="stat-row">
+            <span class="stat-label">命中率:</span>
+            <span class="stat-value" id="statAccuracy">0%</span>
+        </div>
+        <div class="stat-row">
+            <span class="stat-label">🎯 ヘッドショット:</span>
+            <span class="stat-value headshot" id="headshots">0 (0%)</span>
+        </div>
+        <div class="stat-row">
+            <span class="stat-label">💪 ボディショット:</span>
+            <span class="stat-value bodyshot" id="bodyshots">0 (0%)</span>
+        </div>
+        <div class="stat-row">
+            <span class="stat-label">🦵 レッグショット:</span>
+            <span class="stat-value legshot" id="legshots">0 (0%)</span>
+        </div>
+    </div>
+    <div id="hud">
+        <div>スコア: <span id="score">0</span></div>
+        <div>命中率: <span id="accuracy">0</span>%</div>
+        <div>時間: <span id="timer">60</span>秒</div>
+    </div>
+    <div id="scoreGuide">
+        <div style="color: #ff0;">🎯 頭: 200点</div>
+        <div style="color: #0ff;">💪 胴: 100点</div>
+        <div style="color: #0f0;">🦵 足: 50点</div>
+
+
+    </div>
+
+    <div id="crosshair"></div>
+    <canvas id="gameCanvas"></canvas>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

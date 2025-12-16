@@ -1,0 +1,239 @@
+
+        body {
+            margin: 0;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            background: #000;
+        }
+
+        #gameCanvas {
+            display: block;
+            cursor: none;
+        }
+
+        #hud {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            color: #fff;
+            font-size: 24px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            z-index: 100;
+            user-select: none;
+        }
+
+        #crosshair {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        #crosshair::before,
+        #crosshair::after {
+            content: '';
+            position: absolute;
+            background: #0f0;
+            box-shadow: 0 0 5px #0f0;
+        }
+
+        #crosshair::before {
+            width: 2px;
+            height: 20px;
+            left: 9px;
+            top: 0;
+        }
+
+        #crosshair::after {
+            width: 20px;
+            height: 2px;
+            top: 9px;
+            left: 0;
+        }
+
+        #startScreen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            z-index: 200;
+        }
+
+        #startScreen h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px #0ff;
+        }
+
+        #startScreen button {
+            font-size: 24px;
+            padding: 15px 40px;
+            background: #0ff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        #startScreen button:hover {
+            background: #0aa;
+            transform: scale(1.1);
+        }
+
+        .settings-panel {
+            background: rgba(20, 20, 40, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border: 2px solid #0ff;
+        }
+
+        .setting-row {
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .setting-row label {
+            font-size: 18px;
+            min-width: 150px;
+        }
+
+        .setting-row input[type="range"] {
+            width: 300px;
+            height: 8px;
+            border-radius: 5px;
+            background: #444;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .setting-row input[type="range"]::-webkit-slider-thumb {
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #0ff;
+            cursor: pointer;
+        }
+
+        .setting-row input[type="range"]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: #0ff;
+            cursor: pointer;
+            border: none;
+        }
+
+        .setting-value {
+            font-size: 20px;
+            color: #0ff;
+            font-weight: bold;
+            min-width: 100px;
+            text-align: right;
+        }
+
+        #statsPanel {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 20px;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 16px;
+            z-index: 100;
+            min-width: 250px;
+            border: 2px solid #0ff;
+        }
+
+        #statsPanel h3 {
+            margin: 0 0 15px 0;
+            color: #0ff;
+            font-size: 20px;
+            text-align: center;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            margin: 8px 0;
+            padding: 5px 0;
+            border-bottom: 1px solid #333;
+        }
+
+        .stat-label {
+            color: #aaa;
+        }
+
+        .stat-value {
+            color: #0ff;
+            font-weight: bold;
+        }
+
+        .stat-value.headshot {
+            color: #ff0;
+        }
+
+        .stat-value.bodyshot {
+            color: #0ff;
+        }
+
+        .stat-value.legshot {
+            color: #0f0;
+        }
+
+        .score-popup {
+            position: absolute;
+            color: #0f0;
+            font-size: 32px;
+            font-weight: bold;
+            text-shadow: 0 0 10px #0f0;
+            pointer-events: none;
+            animation: scoreFloat 1s ease-out forwards;
+            z-index: 150;
+        }
+
+        .score-popup.headshot {
+            color: #ff0;
+            text-shadow: 0 0 10px #ff0;
+        }
+
+        .score-popup.bodyshot {
+            color: #0ff;
+            text-shadow: 0 0 10px #0ff;
+        }
+
+        @keyframes scoreFloat {
+            to {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+        }
+
+        #scoreGuide {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: #fff;
+            font-size: 16px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+            z-index: 100;
+            text-align: right;
+        }
